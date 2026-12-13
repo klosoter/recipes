@@ -1,14 +1,142 @@
-:root{--bg:#fbfaf7;--fg:#1f1d1a;--mut:#6b655c;--line:#e4dfd6;--link:#8a4b12}
-@media (prefers-color-scheme:dark){:root{--bg:#171614;--fg:#ece8e1;--mut:#a39c90;--line:#33302b;--link:#e0a366}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:42rem;margin:0 auto;padding:2rem 1rem 4rem}
-h1{font-size:1.7rem;line-height:1.25;margin:0 0 .25rem}
-h2{font-size:1.15rem;margin:2rem 0 .4rem}
-p,ul{margin:.5rem 0}
-ul{padding-left:1.2rem}
-a{color:var(--link)}
-nav{font-size:.95rem;margin-bottom:2rem;color:var(--mut)}
-nav a{margin-right:1rem}
-.meta{color:var(--mut);font-size:.95rem}
-hr{border:0;border-top:1px solid var(--line);margin:3rem 0}
+/* culimo.app: the app's own look (src/ui/theme.ts in the app repository). Light only, like the app.
+   Headings use Bricolage Grotesque, served from fonts/ (SIL Open Font License, fonts/OFL.txt) so no
+   visitor request goes to a font service. Body text uses the system face. */
+@font-face { font-family: "Bricolage"; src: url("fonts/BricolageGrotesque-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bricolage"; src: url("fonts/BricolageGrotesque-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --ground: #F4F5F1;
+  --surface: #FFFFFF;
+  --paper: #FBF7EC;
+  --ink: #1A1D19;
+  --muted: #5B6258;
+  --line: #E2E5DF;
+  --accent: #2E6B3F;
+  --accent-deep: #1F4D2C;
+  --sage: #BCD4C1;
+  --accent-soft: #E3EEE5;
+  --display: "Bricolage", "Avenir Next", system-ui, sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --wide: 68rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-underline-offset: .15em; }
+a:hover { color: var(--accent-deep); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+
+/* ---------- text pages (privacy, terms, support, delete account) ---------- */
+main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+main h1 { font-size: 2rem; margin: 2rem 0 .35rem; }
+main h2 { font-size: 1.25rem; margin: 2.25rem 0 .4rem; }
+main p, main ul { margin: .55rem 0; }
+main ul { padding-left: 1.2rem; }
+main .meta { color: var(--muted); font-size: .95rem; }
+main hr { border: 0; border-top: 1px solid var(--line); margin: 3.5rem 0 1rem; }
+main > nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center; font-size: .95rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+main > nav a { color: var(--muted); text-decoration: none; }
+main > nav a:hover { color: var(--ink); text-decoration: underline; }
+main > nav a:first-child { color: var(--ink); font-family: var(--display); font-size: 1.2rem; padding-left: 2rem; margin-right: .5rem;
+  background: url("icon.svg") left center / 1.5rem no-repeat; }
+
+/* ---------- landing page ---------- */
+.wrap { max-width: var(--wide); margin: 0 auto; padding-inline: 1.25rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.45rem; }
+.brand img { width: 2.25rem; height: 2.25rem; border-radius: .6rem; }
+.top nav { display: flex; gap: 1.25rem; font-size: .95rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-block: 2rem 4rem; align-items: center; }
+.hero h1 { font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 1.25rem; max-width: 12ch; }
+.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 32rem; margin: 0 0 1.75rem; }
+.status { display: inline-block; background: var(--accent-deep); color: #fff; border-radius: 999px; padding: .7rem 1.2rem; font-weight: 600; text-decoration: none; }
+.status:hover { background: var(--accent); color: #fff; }
+.status-note { margin: .75rem 0 0; font-size: .95rem; color: var(--muted); }
+
+/* The paper recipe beside the phone: what goes in, and what the app makes of it. */
+.before-after { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0; max-width: 34rem; margin-inline: auto; }
+.paper { position: relative; z-index: 1; background: var(--paper); padding: 1.4rem 1.3rem 1.6rem; transform: rotate(-3deg) translateX(1.5rem);
+  box-shadow: 0 1px 1px rgba(60,50,20,.08), 0 12px 28px -10px rgba(60,50,20,.35);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 1.55rem, rgba(46,107,63,.13) 1.55rem calc(1.55rem + 1px));
+  background-position: 0 1.5rem;
+  font: italic 1rem/1.55rem Georgia, "Times New Roman", serif; color: #3b3427; }
+.paper strong { display: block; font-size: 1.25rem; margin-bottom: .55rem; font-style: italic; }
+.paper p { margin: 0; }
+.phone { border: .55rem solid var(--ink); border-radius: 2.4rem; overflow: hidden; background: var(--ink); box-shadow: 0 30px 50px -24px rgba(26,29,25,.45); aspect-ratio: 1206 / 2622; }
+.phone img { width: 100%; height: 100%; object-fit: cover; }
+.before-after .phone { transform: rotate(2deg); }
+
+section { padding-block: 4rem; }
+section h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 1rem; max-width: 22ch; }
+section .intro { color: var(--muted); font-size: 1.1rem; max-width: 36rem; margin: 0 0 2.5rem; }
+
+/* Three steps really are a sequence, so they carry numbers. */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding-left: 3.5rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 800 1.15rem/2.4rem var(--display); text-align: center; }
+.steps h3 { font-size: 1.25rem; margin: 0 0 .25rem; }
+.steps p { margin: 0; color: var(--muted); }
+
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.feature { display: grid; gap: 2rem; align-items: center; padding-block: 2.5rem; }
+.feature + .feature { border-top: 1px solid var(--line); }
+.feature .phone { width: min(15rem, 70%); margin-inline: auto; }
+.feature h3 { font-size: 1.6rem; margin: 0 0 .6rem; }
+.feature ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.feature li { margin: .3rem 0; }
+.feature li::marker { color: var(--accent); }
+
+.also { display: grid; gap: 1.5rem 2.5rem; }
+.also h3 { font-size: 1.2rem; margin: 0 0 .3rem; }
+.also p { margin: 0; color: var(--muted); }
+
+.price { display: grid; gap: 1rem; }
+.price dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .9rem 1.5rem; align-items: baseline; max-width: 36rem; }
+.price dt { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--accent-deep); white-space: nowrap; }
+.price dd { margin: 0; color: var(--muted); }
+.price dd b { color: var(--ink); font-weight: 600; }
+.small { font-size: .95rem; color: var(--muted); max-width: 36rem; }
+
+.testers { background: var(--accent-deep); color: #fff; border-radius: 1.5rem; padding: 2.5rem 1.75rem; }
+.testers h2 { color: #fff; margin-bottom: .6rem; }
+.testers p { margin: 0 0 1.5rem; color: var(--sage); max-width: 34rem; font-size: 1.1rem; }
+.testers a.button { display: inline-block; background: #fff; color: var(--accent-deep); padding: .75rem 1.3rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.testers a.button:hover { background: var(--accent-soft); }
+
+footer { padding-block: 3rem 4rem; color: var(--muted); font-size: .95rem; }
+footer .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--ink); }
+footer p { margin: .25rem 0; }
+
+@media (min-width: 52rem) {
+  .hero { grid-template-columns: 1.1fr 1fr; padding-block: 3rem 5rem; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .steps li { padding-left: 0; padding-top: 3.4rem; }
+  .feature { grid-template-columns: 15rem minmax(0, 28rem); justify-content: center; gap: 5rem; padding-block: 3rem; }
+  .feature .phone { width: 100%; }
+  .feature:nth-child(even) { grid-template-columns: minmax(0, 28rem) 15rem; }
+  .feature:nth-child(even) .phone { order: 2; }
+  .also { grid-template-columns: repeat(3, 1fr); }
+  .testers { padding: 3.5rem; }
+}
+@media (max-width: 30rem) {
+  .top nav a.hide-small { display: none; }
+  section { padding-block: 2.75rem; }
+  .paper { font-size: .85rem; line-height: 1.35rem; padding: 1rem .9rem 1.2rem; background-position: 0 1.2rem;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 1.35rem, rgba(46,107,63,.13) 1.35rem calc(1.35rem + 1px)); }
+  .paper strong { font-size: 1rem; white-space: nowrap; }
+  .before-after { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .feature .phone { width: 58%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper { animation: settle .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes settle { from { transform: rotate(-9deg) translate(-.5rem, 1rem); opacity: 0; } }
+}

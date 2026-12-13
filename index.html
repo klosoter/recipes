@@ -3,22 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Culimo</title>
+<title>Culimo: al je recepten op één plek</title>
+<meta name="description" content="Fotografeer een recept uit een kookboek, de krant of van een handgeschreven briefje. Culimo maakt er een nette lijst van ingrediënten en stappen van, om op te zoeken, mee te koken en te delen.">
+<link rel="canonical" href="https://culimo.app/">
+<link rel="alternate" hreflang="nl" href="https://culimo.app/">
+<link rel="alternate" hreflang="en" href="https://culimo.app/en/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Culimo: al je recepten op één plek">
+<meta property="og:description" content="Scan, bewaar, kook en deel je recepten.">
+<meta property="og:image" content="https://culimo.app/img/og-nl.jpg">
+<meta property="og:url" content="https://culimo.app/">
+<meta name="theme-color" content="#F4F5F1">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<nav><a href="./">Culimo</a><a href="privacy.html">Privacy</a><a href="terms.html">Voorwaarden / Terms</a><a href="support.html">Support</a><a href="delete-account.html">Account verwijderen</a></nav>
-<h1>Culimo</h1>
-<p class="meta">Een app van Klosoter (Marinus Klooster)</p>
-<p>Scan een recept met de camera van je telefoon, bewaar het in je eigen bibliotheek en kook ervan. <span lang="en">Scan a recipe with your phone's camera, keep it in your own library and cook from it.</span></p>
-<ul>
-<li><a href="privacy.html">Privacy</a> (Nederlands en English)</li>
-<li><a href="terms.html">Voorwaarden / Terms</a> (Nederlands en English)</li>
-<li><a href="support.html">Hulp en contact / Support</a></li>
-<li><a href="delete-account.html">Account verwijderen / Delete your account</a></li>
-</ul>
-<p>Contact: <a href="mailto:kitchenscan@klosoter.com">kitchenscan@klosoter.com</a></p>
-</main>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.svg" alt="">Culimo</a>
+  <nav aria-label="Hoofdmenu">
+    <a class="hide-small" href="#functies">Functies</a>
+    <a class="hide-small" href="#prijs">Prijs</a>
+    <a href="support.html">Support</a>
+    <a href="en/" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Al je recepten op één plek</h1>
+    <p class="lead">Fotografeer een recept uit een kookboek, de krant of van een handgeschreven briefje. Culimo maakt er een nette lijst van ingrediënten en stappen van, om op te zoeken, mee te koken en te delen.</p>
+    <a class="status" href="#meetesten">Test mee</a>
+    <p class="status-note">Binnenkort in de App Store en Google Play.</p>
+  </div>
+  <div class="before-after" role="img" aria-label="Een handgeschreven recept voor hachee, en hetzelfde recept in Culimo als lijst met hoeveelheden">
+    <div class="paper" aria-hidden="true">
+      <strong>Hachee (voor 6)</strong>
+      <p>1 kilo doorregen runderlappen, net zoveel uien. 4 laurierblaadjes, 6 kruidnagels, scheutje (wijn)azijn, snufje pepertje. Vlees een uur van tevoren uit de koelkast, in blokjes, goed droog deppen…</p>
+    </div>
+    <div class="phone"><img src="img/nl-recipe.jpg" alt="" width="600" height="1305"></div>
+  </div>
+</div>
+
+<section class="wrap" aria-labelledby="zo">
+  <h2 id="zo">Van papier naar pan</h2>
+  <ol class="steps">
+    <li><h3>Fotografeer het recept</h3><p>Uit een kookboek, de krant of oma's schrift, ook als het over meerdere pagina's loopt. Een tekst, een webadres of een PDF kan ook.</p></li>
+    <li><h3>Kijk het na</h3><p>De app zet ingrediënten, hoeveelheden en stappen klaar. Jij controleert het voordat het wordt bewaard.</p></li>
+    <li><h3>Kook ervan</h3><p>Reken om naar het aantal personen, volg de stappen groot in beeld en start een timer met één tik.</p></li>
+  </ol>
+</section>
+
+<div class="band" id="functies">
+  <div class="wrap">
+    <div class="feature">
+      <div class="phone"><img src="img/nl-add.jpg" alt="Het scherm Toevoegen met camera, galerij, tekst, leeg formulier, bestand, webadres en assistent" width="600" height="1305" loading="lazy"></div>
+      <div>
+        <h3>Recepten toevoegen zoals jij ze hebt</h3>
+        <ul>
+          <li>Scan met de camera of kies foto's uit je galerij</li>
+          <li>Plak een tekst, kies een PDF- of Word-bestand of geef een webadres</li>
+          <li>Beschrijf een gerecht en laat de assistent een recept opstellen</li>
+          <li>Vertaal een recept naar het Nederlands of Engels</li>
+          <li>Of vul het formulier zelf in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="phone"><img src="img/nl-search.jpg" alt="De bibliotheek, gezocht op kruidnagels: één recept gevonden" width="600" height="1305" loading="lazy"></div>
+      <div>
+        <h3>Vind het terug</h3>
+        <ul>
+          <li>Zoek op naam, ingrediënt of trefwoord</li>
+          <li>Filter op favorieten en op bereidingstijd</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="phone"><img src="img/nl-cook.jpg" alt="Kookmodus van hachee, stap 1 van 6, met een tikbare tijd in de tekst" width="600" height="1305" loading="lazy"></div>
+      <div>
+        <h3>Koken zonder te zoeken</h3>
+        <ul>
+          <li>Kookmodus met de stappen groot in beeld, om af te vinken</li>
+          <li>Tik op "een uur" of "vijftien minuten" in een stap en de timer loopt</li>
+          <li>Pas het aantal personen aan: de hoeveelheden rekenen mee</li>
+          <li>Wissel tussen gram en ounce</li>
+          <li>Een schatting van de calorieën en het eiwit per portie</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="wrap" aria-labelledby="meer">
+  <h2 id="meer">En verder</h2>
+  <div class="also">
+    <div><h3>Boodschappen</h3><p>Zet de ingrediënten van een recept op je boodschappenlijst en houd bij wat je in voorraad hebt.</p></div>
+    <div><h3>Delen met familie</h3><p>Deel recepten en foto's met familie, vrienden of een groep, in een gedeeld kookboek.</p></div>
+    <div><h3>Van jou</h3><p>Je recepten staan op je eigen telefoon. Geen advertenties. Wat de app met je gegevens doet, staat op de <a href="privacy.html">privacypagina</a>.</p></div>
+  </div>
+</section>
+
+<section class="wrap price" id="prijs" aria-labelledby="prijs-titel">
+  <h2 id="prijs-titel">Wat kost het?</h2>
+  <p class="intro">De app is gratis. Recepten invoeren, zoeken, koken, boodschappen en delen kosten niets. Scannen, de assistent en vertalen gebruiken AI; die betaal je met credits.</p>
+  <dl>
+    <dt>10 credits</dt><dd><b>Gratis</b> bij een nieuw account, om mee te beginnen.</dd>
+    <dt>€1,99</dt><dd><b>20 credits</b>, die niet verlopen.</dd>
+    <dt>€4,99</dt><dd><b>100 credits per maand</b> met een abonnement, maandelijks op te zeggen.</dd>
+  </dl>
+  <p class="small">Je betaalt via de App Store of Google Play. Wat er precies geldt, staat in de <a href="terms.html">voorwaarden</a>.</p>
+</section>
+
+<section class="wrap" id="meetesten" aria-labelledby="test-titel">
+  <div class="testers">
+    <h2 id="test-titel">Test mee</h2>
+    <p>Culimo is nog in de testfase. Heb je een iPhone of een Android-telefoon en wil je het als een van de eersten gebruiken? Stuur een mail, dan krijg je een uitnodiging.</p>
+    <a class="button" href="mailto:kitchenscan@klosoter.com?subject=Meetesten%20met%20Culimo">Mail om mee te testen</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="links">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Voorwaarden</a>
+    <a href="support.html">Support</a>
+    <a href="delete-account.html">Account verwijderen</a>
+  </div>
+  <p>Culimo is een app van Klosoter (Marinus Klooster). Contact: <a href="mailto:kitchenscan@klosoter.com">kitchenscan@klosoter.com</a></p>
+</footer>
 </body>
 </html>
