@@ -1,6 +1,8 @@
 /* culimo.app: the app's own look (src/ui/theme.ts in the app repository). Light only, like the app.
    Headings use Bricolage Grotesque, served from fonts/ (SIL Open Font License, fonts/OFL.txt) so no
-   visitor request goes to a font service. Body text uses the system face. */
+   visitor request goes to a font service. Body text uses the system face.
+   Built for a phone first: most visitors read this on a phone, many with a larger text size. Sizes are
+   in rem so the phone's own text setting enlarges them; everything you can press is at least 48 px. */
 @font-face { font-family: "Bricolage"; src: url("fonts/BricolageGrotesque-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Bricolage"; src: url("fonts/BricolageGrotesque-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
 
@@ -8,9 +10,8 @@
   color-scheme: light;
   --ground: #F4F5F1;
   --surface: #FFFFFF;
-  --paper: #FBF7EC;
   --ink: #1A1D19;
-  --muted: #5B6258;
+  --muted: #4F564C;
   --line: #E2E5DF;
   --accent: #2E6B3F;
   --accent-deep: #1F4D2C;
@@ -18,133 +19,160 @@
   --accent-soft: #E3EEE5;
   --display: "Bricolage", "Avenir Next", system-ui, sans-serif;
   --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --wide: 68rem;
+  --tap: 3rem;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; display: block; }
-a { color: var(--accent); text-underline-offset: .15em; }
-a:hover { color: var(--accent-deep); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+/* Anchored sections land below the pinned header. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+/* overflow-wrap keeps a long Dutch compound from pushing the page sideways; no automatic hyphenation,
+   because a word split over two lines is harder to read. */
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1.125rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+img, video { max-width: 100%; display: block; }
+a { color: var(--accent-deep); text-underline-offset: .18em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
 
 /* ---------- text pages (privacy, terms, support, delete account) ---------- */
-main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
-main h1 { font-size: 2rem; margin: 2rem 0 .35rem; }
-main h2 { font-size: 1.25rem; margin: 2.25rem 0 .4rem; }
-main p, main ul { margin: .55rem 0; }
-main ul { padding-left: 1.2rem; }
-main .meta { color: var(--muted); font-size: .95rem; }
-main hr { border: 0; border-top: 1px solid var(--line); margin: 3.5rem 0 1rem; }
-main > nav { position: sticky; top: 0; z-index: 10; background: rgba(244,245,241,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding-top: .75rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center; font-size: .95rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-main > nav a { color: var(--muted); text-decoration: none; }
-main > nav a:hover { color: var(--ink); text-decoration: underline; }
-main > nav a:first-child { color: var(--ink); font-family: var(--display); font-size: 1.2rem; padding-left: 2rem; margin-right: .5rem;
-  background: url("icon.svg") left center / 1.5rem no-repeat; }
+main:not(.home) { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+main:not(.home) h1 { font-size: 2rem; margin: 1.75rem 0 .5rem; }
+main:not(.home) h2 { font-size: 1.35rem; margin: 2.25rem 0 .5rem; }
+main:not(.home) p, main:not(.home) ul { margin: .65rem 0; }
+main:not(.home) ul { padding-left: 1.2rem; }
+main:not(.home) li { margin: .4rem 0; }
+main:not(.home) .meta { color: var(--muted); font-size: 1rem; }
+main:not(.home) hr { border: 0; border-top: 1px solid var(--line); margin: 3.5rem 0 1rem; }
+/* The menu of the text pages: the brand on its own line, then the pages as tappable chips that wrap. */
+main:not(.home) > nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding-block: .75rem 1rem; border-bottom: 1px solid var(--line); }
+main:not(.home) > nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: .9rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 1rem; }
+main:not(.home) > nav a:hover { border-color: var(--sage); color: var(--ink); }
+main:not(.home) > nav a:first-child { flex-basis: 100%; border: 0; background: url("icon.svg") left center / 2rem no-repeat; border-radius: 0;
+  padding-left: 2.6rem; font: 800 1.35rem/1 var(--display); }
 
-/* ---------- landing page ---------- */
-.wrap { max-width: var(--wide); margin: 0 auto; padding-inline: 1.25rem; }
-/* The header stays at the top while the page scrolls. */
-.top-bar { position: sticky; top: 0; z-index: 10; background: rgba(244,245,241,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; }
-.brand { display: flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.45rem; }
-.brand img { width: 2.25rem; height: 2.25rem; border-radius: .6rem; }
-.top nav { display: flex; gap: 1.25rem; font-size: .95rem; }
-.top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--ink); }
-.top nav .lang { display: inline-flex; align-items: center; gap: .4rem; }
-.flag { width: 1.3rem; height: .87rem; border-radius: 2px; box-shadow: 0 0 0 1px rgba(26,29,25,.12); flex: none; }
-/* Anchored sections land below the pinned header. */
-html { scroll-padding-top: 4.5rem; }
+/* ---------- home page ---------- */
+.wrap { max-width: 40rem; margin: 0 auto; padding-inline: 1.25rem; }
+/* The header stays at the top while the page scrolls: 56 px, with "Meedoen" always within reach. */
+.top-bar { position: sticky; top: 0; z-index: 10; background: rgba(244,245,241,.94); -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top { display: flex; align-items: center; gap: .35rem; min-height: 3.5rem; }
+.brand { display: flex; align-items: center; gap: .5rem; min-height: var(--tap); margin-right: auto; color: var(--ink);
+  text-decoration: none; font: 800 1.35rem/1 var(--display); }
+.brand img { width: 2rem; height: 2rem; border-radius: .5rem; }
+.top .lang { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: .6rem; color: var(--muted);
+  text-decoration: none; font-weight: 600; font-size: 1rem; }
+.pill { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.1rem; border-radius: 999px;
+  background: var(--accent-deep); color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem; white-space: nowrap; }
+.pill:hover { background: var(--accent); color: #fff; }
 
-.hero { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-block: 2rem 4rem; align-items: center; }
-.hero h1 { font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 1.25rem; max-width: 12ch; }
-.hero .lead { font-size: 1.2rem; color: var(--muted); max-width: 32rem; margin: 0 0 1.75rem; }
-.status { display: inline-block; background: var(--accent-deep); color: #fff; border-radius: 999px; padding: .7rem 1.2rem; font-weight: 600; text-decoration: none; }
-.status:hover { background: var(--accent); color: #fff; }
-.status-note { margin: .75rem 0 0; font-size: .95rem; color: var(--muted); }
+.hero { padding-block: 1.5rem 2rem; }
+.hero h1 { font-weight: 800; font-size: 2.25rem; line-height: 1.04; letter-spacing: -.02em; margin: 0 0 .75rem; }
+.lead { margin: 0 0 1.5rem; font-size: 1.1875rem; }
 
-/* The paper recipe beside the phone: what goes in, and what the app makes of it. */
-.before-after { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0; max-width: 34rem; margin-inline: auto; }
-.paper { position: relative; z-index: 1; background: var(--paper); padding: 1.4rem 1.3rem 1.6rem; transform: rotate(-3deg) translateX(1.5rem);
-  box-shadow: 0 1px 1px rgba(60,50,20,.08), 0 12px 28px -10px rgba(60,50,20,.35);
-  background-image: repeating-linear-gradient(to bottom, transparent 0 1.55rem, rgba(46,107,63,.13) 1.55rem calc(1.55rem + 1px));
-  background-position: 0 1.5rem;
-  font: italic 1rem/1.55rem Georgia, "Times New Roman", serif; color: #3b3427; }
-.paper strong { display: block; font-size: 1.25rem; margin-bottom: .55rem; font-style: italic; }
-.paper p { margin: 0; }
-.phone { border: .55rem solid var(--ink); border-radius: 2.4rem; overflow: hidden; background: var(--ink); box-shadow: 0 30px 50px -24px rgba(26,29,25,.45); aspect-ratio: 1206 / 2622; }
-.phone img { width: 100%; height: 100%; object-fit: cover; }
-.before-after .phone { transform: rotate(2deg); }
+/* The film in a phone frame, the three chapter names beside it. */
+.film { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1rem; align-items: center; margin: 0; }
+.phone { border: 6px solid var(--ink); border-radius: 1.6rem; overflow: hidden; background: var(--ink);
+  box-shadow: 0 24px 40px -22px rgba(26,29,25,.5); aspect-ratio: 720 / 1564; }
+.phone video, .phone img { width: 100%; height: 100%; object-fit: cover; }
+.chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; counter-reset: ch; grid-column: 2; grid-row: 1; align-self: center; }
+.film > .phone { grid-column: 1; grid-row: 1 / span 2; }
+.chapters li { counter-increment: ch; font: 700 1.05rem/1.2 var(--display); color: var(--muted); transition: color .2s; }
+.chapters li::before { content: counter(ch); display: grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .35rem;
+  border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep); font-weight: 800; }
+/* While the film plays, the chapter on screen is the dark one. */
+.chapters li.now { color: var(--ink); }
+.chapters li.now::before { background: var(--accent); color: #fff; }
+.film-toggle { grid-column: 2; grid-row: 2; align-self: end; justify-self: start; min-height: var(--tap); padding-inline: 1rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 1rem var(--body); cursor: pointer; }
+.film-toggle[hidden] { display: none; }
 
-section { padding-block: 4rem; }
-section h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 1rem; max-width: 22ch; }
-section .intro { color: var(--muted); font-size: 1.1rem; max-width: 36rem; margin: 0 0 2.5rem; }
+.button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3.5rem; padding: .5rem 1.25rem;
+  border-radius: 1rem; background: var(--accent-deep); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.125rem; text-align: center; }
+.button:hover { background: var(--accent); color: #fff; }
+.hero .button { margin-top: 1.75rem; }
+.note { margin: .6rem 0 0; color: var(--muted); }
 
-/* Three steps really are a sequence, so they carry numbers. */
-.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; counter-reset: step; }
-.steps li { counter-increment: step; position: relative; padding-left: 3.5rem; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: -.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  background: var(--accent); color: #fff; font: 800 1.15rem/2.4rem var(--display); text-align: center; }
-.steps h3 { font-size: 1.25rem; margin: 0 0 .25rem; }
-.steps p { margin: 0; color: var(--muted); }
+section { padding-block: 2rem; }
+section h2 { font-size: 1.75rem; margin: 0 0 .4rem; }
+.hint { margin: 0 0 1rem; color: var(--muted); }
 
-.band { background: var(--surface); border-block: 1px solid var(--line); }
-.feature { display: grid; gap: 2rem; align-items: center; padding-block: 2.5rem; }
-.feature + .feature { border-top: 1px solid var(--line); }
-.feature .phone { width: min(15rem, 70%); margin-inline: auto; }
-.feature h3 { font-size: 1.6rem; margin: 0 0 .6rem; }
-.feature ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
-.feature li { margin: .3rem 0; }
-.feature li::marker { color: var(--accent); }
+/* What the app does: one closed row per subject. Closed, a row is a thumbnail, a question and one line;
+   opened, the screenshot and a few sentences. The screenshot is lazy and inside a closed <details>, so it
+   only loads when someone opens the row. */
+.topics { display: grid; gap: .75rem; }
+.topic { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+.topic[open] { border-color: var(--sage); }
+.topic > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 1.5rem;
+  grid-template-areas: "thumb title chev" "thumb sub chev"; align-content: center; align-items: center; column-gap: .85rem;
+  min-height: 5rem; padding: .75rem .9rem .75rem .75rem; border-radius: 1rem; }
+.topic > summary > .thumb { grid-area: thumb; }
+.topic > summary > h3 { grid-area: title; align-self: end; }
+.topic > summary > .sub { grid-area: sub; align-self: start; }
+.topic > summary > .chev { grid-area: chev; }
+.topic > summary::-webkit-details-marker { display: none; }
+.thumb { width: 3.5rem; height: 3.5rem; border-radius: .7rem; overflow: hidden; background: var(--accent-soft); border: 1px solid var(--line);
+  display: grid; place-items: center; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb svg { width: 1.9rem; height: 1.9rem; color: var(--accent-deep); }
+.topic h3 { margin: 0; font-size: 1.2rem; }
+.topic .sub { display: block; margin-top: .15rem; color: var(--muted); line-height: 1.35; font-size: 1rem; }
+.chev { width: 1.5rem; height: 1.5rem; color: var(--accent); transition: transform .2s; }
+.topic[open] .chev { transform: rotate(180deg); }
+.more { padding: 0 1.25rem 1.5rem; }
+.more p { margin: 0 0 .75rem; }
+.shot { width: 12rem; margin: .5rem auto 1.25rem; }
+.shot .phone { border-width: 5px; border-radius: 1.4rem; aspect-ratio: 600 / 1304; }
+.aside { margin: 1.25rem 0 0; color: var(--muted); }
 
-.also { display: grid; gap: 1.5rem 2.5rem; }
-.also h3 { font-size: 1.2rem; margin: 0 0 .3rem; }
-.also p { margin: 0; color: var(--muted); }
+.plans { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .6rem; }
+.plans li { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: .9rem 1.1rem; }
+.plans b { display: block; font: 800 1.5rem/1.2 var(--display); color: var(--accent-deep); }
+.price p { margin: 0 0 .75rem; }
+.small { color: var(--muted); font-size: 1rem; }
 
-.price { display: grid; gap: 1rem; }
-.price dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .9rem 1.5rem; align-items: baseline; max-width: 36rem; }
-.price dt { font-family: var(--display); font-weight: 800; font-size: 1.5rem; color: var(--accent-deep); white-space: nowrap; }
-.price dd { margin: 0; color: var(--muted); }
-.price dd b { color: var(--ink); font-weight: 600; }
-.small { font-size: .95rem; color: var(--muted); max-width: 36rem; }
+.testers { background: var(--accent-deep); color: #fff; border-radius: 1.25rem; padding: 1.75rem 1.25rem; }
+.testers h2 { color: #fff; }
+.testers p { margin: 0 0 1.25rem; }
+.testers .button { background: #fff; color: var(--accent-deep); }
+.testers .button:hover { background: var(--accent-soft); color: var(--accent-deep); }
+/* The address is also written out: a mail link does nothing on a phone without a mail app. */
+.testers .addr { margin: .5rem 0 0; text-align: center; }
+.testers .addr a { display: inline-block; padding-block: .75rem; color: #fff; }
 
-.testers { background: var(--accent-deep); color: #fff; border-radius: 1.5rem; padding: 2.5rem 1.75rem; }
-.testers h2 { color: #fff; margin-bottom: .6rem; }
-.testers p { margin: 0 0 1.5rem; color: var(--sage); max-width: 34rem; font-size: 1.1rem; }
-.testers a.button { display: inline-block; background: #fff; color: var(--accent-deep); padding: .75rem 1.3rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
-.testers a.button:hover { background: var(--accent-soft); }
+/* Footer: each link a full-width 48 px row. */
+footer { padding-block: 1.5rem 3rem; color: var(--muted); }
+footer ul { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 1px solid var(--line); }
+footer li a { display: flex; align-items: center; min-height: var(--tap); border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+footer li a:hover { color: var(--accent-deep); }
+footer p { margin: .5rem 0; font-size: 1rem; }
+footer p a { color: var(--muted); }
 
-footer { padding-block: 3rem 4rem; color: var(--muted); font-size: .95rem; }
-footer .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1rem; }
-footer a { color: var(--muted); }
-footer a:hover { color: var(--ink); }
-footer p { margin: .25rem 0; }
+/* A narrow phone (360 px and less): a little less margin, so the film stays as big as it can be. */
+@media (max-width: 23rem) {
+  .wrap { padding-inline: 1rem; }
+  .film { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: .75rem; }
+  .chapters li { font-size: 1rem; }
+}
 
+/* Wider screens: the heading beside the film; the rest stays one readable column. */
 @media (min-width: 52rem) {
-  .hero { grid-template-columns: 1.1fr 1fr; padding-block: 3rem 5rem; }
-  .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  .steps li { padding-left: 0; padding-top: 3.4rem; }
-  .feature { grid-template-columns: 15rem minmax(0, 28rem); justify-content: center; gap: 5rem; padding-block: 3rem; }
-  .feature .phone { width: 100%; }
-  .feature:nth-child(even) { grid-template-columns: minmax(0, 28rem) 15rem; }
-  .feature:nth-child(even) .phone { order: 2; }
-  .also { grid-template-columns: repeat(3, 1fr); }
-  .testers { padding: 3.5rem; }
+  .wrap { max-width: 44rem; }
+  .hero { max-width: 64rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3rem; align-items: center; padding-block: 3.5rem; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero .button { width: auto; display: inline-flex; }
+  .hero-text { grid-column: 1; grid-row: 1; align-self: end; }
+  .hero-cta { grid-column: 1; grid-row: 2; align-self: start; }
+  .hero .button { margin-top: 0; }
+  .film { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: 15rem minmax(0, 1fr); }
+  .top-bar .wrap { max-width: 64rem; }
+  .hero { row-gap: 1.5rem; }
+  /* The screenshot of an opened row stands to the right of its sentences. */
+  .more { display: flow-root; }
+  .more .shot { float: right; margin: 0 0 1rem 2rem; }
+  .film-toggle { white-space: nowrap; }
+  .testers { padding: 2.5rem; }
+  .testers .addr { text-align: left; }
+  .testers .button { width: auto; display: inline-flex; }
 }
-@media (max-width: 30rem) {
-  .top nav a.hide-small { display: none; }
-  section { padding-block: 2.75rem; }
-  /* On a phone the text pages' menu wraps to three lines: let it scroll away. */
-  main > nav { position: static; }
-  .paper { font-size: .85rem; line-height: 1.35rem; padding: 1rem .9rem 1.2rem; background-position: 0 1.2rem;
-    background-image: repeating-linear-gradient(to bottom, transparent 0 1.35rem, rgba(46,107,63,.13) 1.35rem calc(1.35rem + 1px)); }
-  .paper strong { font-size: 1rem; white-space: nowrap; }
-  .before-after { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-  .feature .phone { width: 58%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .paper { animation: settle .7s cubic-bezier(.2,.8,.2,1) both; }
-  @keyframes settle { from { transform: rotate(-9deg) translate(-.5rem, 1rem); opacity: 0; } }
-}
+@media (prefers-reduced-motion: reduce) { .chev, .chapters li { transition: none; } }

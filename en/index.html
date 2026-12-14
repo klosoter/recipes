@@ -3,151 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Culimo: all your recipes in one place</title>
-<meta name="description" content="Photograph a recipe from a cookbook, a newspaper or a handwritten note. Culimo turns it into a tidy list of ingredients and steps that you can search, cook from and share.">
+<title>Culimo: your recipe book on your phone</title>
+<meta name="description" content="Take a photo of a recipe from a cookbook, the paper or a handwritten card. Culimo puts it on your phone, ready to cook from.">
 <link rel="canonical" href="https://culimo.app/en/">
 <link rel="alternate" hreflang="nl" href="https://culimo.app/">
 <link rel="alternate" hreflang="en" href="https://culimo.app/en/">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:title" content="Culimo: all your recipes in one place">
-<meta property="og:description" content="Scan, save, cook and share your recipes.">
+<meta property="og:title" content="Culimo: your recipe book on your phone">
+<meta property="og:description" content="Take a photo of a recipe. Culimo reads it and sets it out neatly for you.">
 <meta property="og:image" content="https://culimo.app/img/og-en.jpg">
 <meta property="og:url" content="https://culimo.app/en/">
 <meta name="theme-color" content="#F4F5F1">
 <link rel="stylesheet" href="../style.css">
+<script src="../film.js" defer></script>
 </head>
 <body>
 <header class="top-bar"><div class="wrap top">
-  <a class="brand" href="./"><img src="../icon.svg" alt="">Culimo</a>
-  <nav aria-label="Main">
-    <a class="hide-small" href="#features">Features</a>
-    <a class="hide-small" href="#price">Price</a>
-    <a href="../support.html">Support</a>
-    <a class="lang" href="../" hreflang="nl" lang="nl"><svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg>Nederlands</a>
-  </nav>
+  <a class="brand" href="./"><img src="../icon.svg" alt="" width="32" height="32">Culimo</a>
+  <a class="lang" href="../" hreflang="nl" lang="nl">Nederlands</a>
+  <a class="pill" href="#try">Try it</a>
 </div></header>
 
+<main class="home">
 <div class="wrap hero">
-  <div>
-    <h1>All your recipes in one place</h1>
-    <p class="lead">Photograph a recipe from a cookbook, a newspaper or a handwritten note. Culimo turns it into a tidy list of ingredients and steps that you can search, cook from and share.</p>
-    <a class="status" href="#test">Join the test</a>
-    <p class="status-note">Coming soon to the App Store and Google Play.</p>
+  <div class="hero-text">
+    <h1>Your recipe book on your phone</h1>
+    <p class="lead">Take a photo of a recipe. Culimo reads it and sets it out neatly for you.</p>
   </div>
-  <div class="before-after" role="img" aria-label="A handwritten recipe for Dutch split pea soup, and the same recipe in Culimo as a list with amounts">
-    <div class="paper" aria-hidden="true">
-      <strong>Pea soup</strong>
-      <p>3 litres water, 750 g split peas, pinch of salt. Straight in: ham hock, 3 slices pork belly, 7 stock cubes and a bay leaf. Boil about 45 min, skim off the foam…</p>
+  <figure class="film">
+    <div class="phone">
+      <video muted loop playsinline controls preload="none" poster="../video/poster-en.jpg" width="720" height="1564"
+        aria-label="Silent film (30 seconds): Culimo reads a handwritten note for Dutch pea soup and puts the recipe in the app. Then the recipe goes from 8 to 4 servings and the 45-minute timer runs.">
+        <source src="../video/culimo-en.mp4" type="video/mp4">
+      </video>
     </div>
-    <div class="phone"><img src="../img/en-recipe.jpg" alt="" width="600" height="1304"></div>
-  </div>
-</div>
-
-<section class="wrap" aria-labelledby="how">
-  <h2 id="how">From page to pan</h2>
-  <ol class="steps">
-    <li><h3>Photograph the recipe</h3><p>From a cookbook, the newspaper or a family notebook, even when it runs over several pages. Text, a web address or a PDF work too.</p></li>
-    <li><h3>Check it</h3><p>The app lays out the ingredients, amounts and steps. You check them before the recipe is saved.</p></li>
-    <li><h3>Cook from it</h3><p>Scale to the number of servings, follow the steps in large type and start a timer with one tap.</p></li>
-  </ol>
-</section>
-
-<div class="band" id="features">
-  <div class="wrap">
-    <div class="feature">
-      <div class="phone"><img src="../img/en-add.jpg" alt="The Add screen with camera, gallery, text, blank form, file, example, web address and assistant" width="600" height="1305" loading="lazy"></div>
-      <div>
-        <h3>Add recipes the way you have them</h3>
-        <ul>
-          <li>Scan with the camera or pick photos from your gallery</li>
-          <li>Paste text, choose a PDF or Word file, or enter a web address</li>
-          <li>Describe a dish and have the assistant draft a recipe</li>
-          <li>Translate a recipe into Dutch or English</li>
-          <li>Or fill in the form yourself</li>
-        </ul>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="phone"><img src="../img/en-library.jpg" alt="The library with four recipes, among them Dutch split pea soup" width="600" height="1304" loading="lazy"></div>
-      <div>
-        <h3>Find it again</h3>
-        <ul>
-          <li>Search by name, ingredient or keyword</li>
-          <li>Filter by favourites and by cooking time</li>
-          <li>Sort by what you make often, or have not made in a while</li>
-          <li>See for each recipe when you last made it</li>
-        </ul>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="phone"><img src="../img/en-cook.jpg" alt="Cook mode for Dutch split pea soup at step 3 of 6, with a 45-minute timer ready to start" width="600" height="1304" loading="lazy"></div>
-      <div>
-        <h3>Cook without hunting</h3>
-        <ul>
-          <li>Cook mode with the steps in large type, to tick off</li>
-          <li>Tap "about 45 minutes" in a step and the timer runs</li>
-          <li>The timer keeps running on your lock screen</li>
-          <li>Change the number of servings: the amounts scale with it</li>
-          <li>Switch between grams and ounces</li>
-          <li>Ask the assistant about the recipe, by voice too</li>
-        </ul>
-      </div>
-    </div>
-    <div class="feature">
-      <div class="phone"><img src="../img/en-nutrition.jpg" alt="Nutrition for Dutch split pea soup: kcal, protein, fat, carbohydrate and fibre" width="600" height="1304" loading="lazy"></div>
-      <div>
-        <h3>Nutrition</h3>
-        <ul>
-          <li>Calories, protein, fat, carbohydrate and fibre, per serving or for the whole recipe</li>
-          <li>See how many calories each ingredient adds</li>
-          <li>Worked out with NEVO, the Dutch food composition table from RIVM</li>
-          <li>What the app cannot count, such as "salt and pepper", is shown plainly</li>
-        </ul>
-      </div>
-    </div>
+    <ol class="chapters">
+      <li>From note to recipe</li>
+      <li>Kept in your library</li>
+      <li>Cook step by step</li>
+    </ol>
+    <button class="film-toggle" type="button" hidden data-play="Play the film" data-pause="Pause the film">Pause the film</button>
+  </figure>
+  <div class="hero-cta">
+    <a class="button" href="#try">I want to try it</a>
+    <p class="note">Coming soon to the App Store and Google Play.</p>
   </div>
 </div>
 
-<section class="wrap" aria-labelledby="more">
-  <h2 id="more">And also</h2>
-  <div class="also">
-    <div><h3>Shopping</h3><p>Put a recipe's ingredients on your shopping list and keep track of what you have in stock.</p></div>
-    <div><h3>Share with family</h3><p>Share recipes and photos with family, friends or a group, in a shared cookbook.</p></div>
-    <div><h3>On all your phones</h3><p>With an account, your library stays the same on all your phones.</p></div>
-    <div><h3>Backup</h3><p>Save a copy of all your recipes as a file, and restore it whenever you like.</p></div>
-    <div><h3>No duplicates</h3><p>Scan a recipe you already have and the app tells you which one it looks like.</p></div>
-    <div><h3>Yours</h3><p>Your recipes are stored on your own phone. No ads. What the app does with your data is on the <a href="../privacy.html#english">privacy page</a>.</p></div>
+<section class="wrap" aria-labelledby="what">
+  <h2 id="what">What can Culimo do?</h2>
+  <p class="hint">Tap a question to see the answer.</p>
+  <div class="topics">
+    <details class="topic">
+      <summary><span class="thumb"><img src="../img/thumb-en-add.jpg" alt="" width="168" height="168"></span>
+        <h3>How do I add a recipe?</h3><span class="sub">With a photo, some text or a web address</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="more">
+        <div class="shot"><div class="phone"><img src="../img/en-add.jpg" alt="The Add screen: camera, gallery, text, blank form, file, example, web address and assistant" width="600" height="1305" loading="lazy"></div></div>
+        <p>A photo is enough, even of a handwritten note or a recipe that runs over two pages. You can also type or paste some text, pick a PDF or Word file, or enter a web address. Or let the assistant write a recipe for you.</p>
+        <p>Culimo can get things wrong, so you check it and correct what is not right. Then Culimo saves it.</p>
+        <p>A recipe in Dutch? Culimo translates it for you.</p>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="thumb"><img src="../img/thumb-en-library.jpg" alt="" width="168" height="168"></span>
+        <h3>How do I find a recipe?</h3><span class="sub">By name or by ingredient</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="more">
+        <div class="shot"><div class="phone"><img src="../img/en-library.jpg" alt="My recipes: babi pangang, chicken satay, Dutch split pea soup and hachee, each with a photo" width="600" height="1304" loading="lazy"></div></div>
+        <p>Type a name or an ingredient, say ‘leek’. Or show only your favourites, or only dishes that are ready within 45 minutes.</p>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="thumb"><img src="../img/thumb-en-cook.jpg" alt="" width="168" height="168"></span>
+        <h3>And while I cook?</h3><span class="sub">Large type and a timer</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="more">
+        <div class="shot"><div class="phone"><img src="../img/en-cook.jpg" alt="Cooking Dutch split pea soup, step 3 of 6, with the button to start a 45-minute timer" width="600" height="1304" loading="lazy"></div></div>
+        <p>The steps are in large type and you tick them off. Tap the time in a step, say ‘about 45 min.’, then Start. The timer keeps running, even when your phone is locked.</p>
+        <p>Cooking for more or fewer people? Culimo works out the amounts, in grams or ounces.</p>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="thumb"><img src="../img/thumb-en-nutrition.jpg" alt="" width="168" height="168"></span>
+        <h3>How many calories are in it?</h3><span class="sub">Per serving or for the whole recipe</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="more">
+        <div class="shot"><div class="phone"><img src="../img/en-nutrition.jpg" alt="Nutrition for Dutch split pea soup: calories, protein, fat, carbohydrate and fibre" width="600" height="1304" loading="lazy"></div></div>
+        <p>Culimo estimates the calories, protein, fat, carbohydrate and fibre. It uses NEVO, the Dutch food composition table from RIVM.</p>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.1c2.3.2 4 1.8 4.5 4.4"/></svg></span>
+        <h3>Can I share recipes?</h3><span class="sub">With family and friends</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="more">
+        <p>Yes. Share recipes and photos with family and friends, or with a whole group.</p>
+        <p>With an account your recipes are also kept online. If your phone breaks, you do not lose them.</p>
+              </div>
+    </details>
+    <details class="topic">
+      <summary><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 11.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg></span>
+        <h3>What else is in it?</h3><span class="sub">Shopping, pantry, backup</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="more">
+        <p>A shopping list: put a recipe’s ingredients on it. A pantry list of what you have in. And a backup of all your recipes, as a file you keep yourself.</p>
+      </div>
+    </details>
   </div>
+  <p class="aside">No ads. Without an account your recipes are only on your own phone. What Culimo does with your data is on the <a href="../privacy.html#english">privacy page</a>.</p>
 </section>
 
 <section class="wrap price" id="price" aria-labelledby="price-title">
   <h2 id="price-title">What does it cost?</h2>
-  <p class="intro">The app is free. Adding recipes, searching, cooking, shopping and sharing cost nothing. Scanning, the assistant and translating use AI; you pay for those with credits.</p>
-  <dl>
-    <dt>5 credits</dt><dd><b>Free</b> with a new account, to get started.</dd>
-    <dt>€1.99</dt><dd><b>20 credits</b> that do not expire.</dd>
-    <dt>€2.99</dt><dd><b>40 credits a month</b> with a subscription. What you do not use in a month lapses; cancel monthly.</dd>
-  </dl>
-  <p class="small">Invite someone to a group and when they first pay, you get 10 credits.</p>
-  <p class="small">You pay through the App Store or Google Play. The details are in the <a href="../terms.html#english">terms</a>.</p>
+  <p>Typing in a recipe yourself, looking one up, cooking and sharing cost nothing. When Culimo reads, writes or translates a recipe for you, or you ask the assistant something, that costs 1 credit, a kind of prepaid balance. You need an account for that.</p>
+  <ul class="plans">
+    <li><b>5 credits</b>free with a new account, enough for 5 recipes</li>
+    <li><b>€1.99 once</b>20 credits that do not expire</li>
+    <li><b>€2.99 a month</b>40 credits a month. Credits you do not use that month lapse. You can cancel any month.</li>
+  </ul>
+  <p class="small">You pay through the App Store or Google Play. See also the <a href="../terms.html#english">terms</a>.</p>
 </section>
 
-<section class="wrap" id="test" aria-labelledby="test-title">
+<section class="wrap" id="try" aria-labelledby="try-title">
   <div class="testers">
-    <h2 id="test-title">Join the test</h2>
-    <p>Culimo is still being tested. Do you have an iPhone or an Android phone and want to be one of the first to use it? Send an email and you will get an invitation.</p>
-    <a class="button" href="mailto:hello@culimo.app?subject=Testing%20Culimo">Email to join the test</a>
+    <h2 id="try-title">Want to try it now?</h2>
+    <p>Culimo is not in the App Store or Google Play yet. Want it on your iPhone or Android phone now? Send an email saying which phone you have, and you will get a link to install the app.</p>
+    <a class="button" href="mailto:hello@culimo.app?subject=Testing%20Culimo">Send an email</a>
+    <p class="addr"><a href="mailto:hello@culimo.app?subject=Testing%20Culimo">hello@culimo.app</a></p>
   </div>
 </section>
+</main>
 
 <footer class="wrap">
-  <div class="links">
-    <a href="../privacy.html#english">Privacy</a>
-    <a href="../terms.html#english">Terms</a>
-    <a href="../support.html">Support</a>
-    <a href="../delete-account.html">Delete your account</a>
-  </div>
+  <ul>
+    <li><a href="../privacy.html#english">Privacy</a></li>
+    <li><a href="../terms.html#english">Terms</a></li>
+    <li><a href="../support.html">Help and contact</a></li>
+    <li><a href="../delete-account.html">Delete your account</a></li>
+    <li><a href="../" hreflang="nl" lang="nl">Nederlands</a></li>
+  </ul>
   <p>Culimo is an app by Klosoter (Marinus Klooster). Contact: <a href="mailto:hello@culimo.app">hello@culimo.app</a></p>
 </footer>
 </body>
