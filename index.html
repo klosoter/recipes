@@ -17,6 +17,7 @@
 <meta name="theme-color" content="#F4F5F1">
 <link rel="stylesheet" href="style.css">
 <script src="film.js" defer></script>
+<script src="topics.js" defer></script>
 </head>
 <body>
 <header class="top-bar"><div class="wrap top">
@@ -31,20 +32,19 @@
     <h1>Al je recepten op één plek</h1>
     <p class="lead">Maak een foto van een recept of voeg er een toe vanaf een website. Daarna kun je het terugvinden, aanpassen en ermee koken.</p>
   </div>
-  <figure class="film">
+  <figure class="film" data-starts="0 8.26 11.46">
     <div class="phone">
       <video muted loop playsinline controls preload="none" poster="video/poster-nl.jpg" width="720" height="1564"
-        aria-label="Filmpje van 30 seconden zonder geluid: Culimo leest een handgeschreven recept voor erwtensoep en zet het in de app. Daarna wordt het aantal personen aangepast van 8 naar 4 en loopt de timer van 45 minuten.">
+        aria-label="Filmpje van 30 seconden zonder geluid: Culimo leest een handgeschreven recept voor erwtensoep en zet het in de app. Daarna wordt het aantal personen aangepast van 8 naar 4 en loopt de timer van 45 minuten. Tik erop om te pauzeren.">
         <source src="video/culimo-nl.mp4" type="video/mp4">
       </video>
     </div>
-    <ol class="chapters">
-      <li>Van briefje naar recept</li>
-      <li>Netjes bewaard</li>
-      <li>Stap voor stap koken</li>
-    </ol>
-    <button class="film-toggle" type="button" hidden data-play="Filmpje afspelen" data-pause="Filmpje pauzeren">Filmpje pauzeren</button>
   </figure>
+  <ol class="chapters">
+    <li>Van briefje naar recept</li>
+    <li>Netjes bewaard</li>
+    <li>Stap voor stap koken</li>
+  </ol>
   <div class="hero-cta">
     <a class="button" href="#proberen">Probeer Culimo</a>
     <p class="note">Binnenkort in de App Store en Google Play.</p>
@@ -146,9 +146,21 @@
 <section class="wrap" id="proberen" aria-labelledby="proberen-titel">
   <div class="testers">
     <h2 id="proberen-titel">Nu al proberen?</h2>
-    <p>Culimo staat nog niet in de App Store of Google Play. Wil je de app nu al proberen op je iPhone of Android-telefoon? Stuur een e-mail en vertel welke telefoon je hebt. Dan krijg je een link om de app te installeren.</p>
-    <a class="button" href="mailto:hello@culimo.app?subject=Meetesten%20met%20Culimo">Stuur een e-mail</a>
-    <p class="addr"><a href="mailto:hello@culimo.app?subject=Meetesten%20met%20Culimo">hello@culimo.app</a></p>
+    <p>Culimo staat nog niet in de App Store of Google Play, maar je kunt de testversie al gebruiken.</p>
+    <div class="ways">
+      <div>
+        <h3>iPhone</h3>
+        <p>Apple vraagt je eerst om TestFlight te installeren, hun gratis app voor testversies. Daarna installeer je Culimo.</p>
+        <a class="button" href="https://testflight.apple.com/join/EJHreF3z">Culimo op je iPhone</a>
+      </div>
+      <div>
+        <h3>Android</h3>
+        <p>Twee stappen, met het Google-account dat je ook in Google Play gebruikt. Na stap 2 kun je Culimo installeren.</p>
+        <a class="button" href="https://groups.google.com/g/culimo-testers">1. Word lid van de testgroep</a>
+        <a class="button" href="https://play.google.com/apps/testing/nl.klosoter.recipes">2. Doe mee met de test</a>
+      </div>
+    </div>
+    <p class="addr">Lukt het niet? Mail naar <a href="mailto:hello@culimo.app?subject=Meetesten%20met%20Culimo">hello@culimo.app</a>.</p>
   </div>
 </section>
 </main>

@@ -17,6 +17,7 @@
 <meta name="theme-color" content="#F4F5F1">
 <link rel="stylesheet" href="../style.css">
 <script src="../film.js" defer></script>
+<script src="../topics.js" defer></script>
 </head>
 <body>
 <header class="top-bar"><div class="wrap top">
@@ -31,20 +32,19 @@
     <h1>All your recipes in one place</h1>
     <p class="lead">Take a photo of a recipe or add one from a website. Then you can find it, edit it and cook from it.</p>
   </div>
-  <figure class="film">
+  <figure class="film" data-starts="0 4.5 7.7">
     <div class="phone">
       <video muted loop playsinline controls preload="none" poster="../video/poster-en.jpg" width="720" height="1564"
-        aria-label="Silent video (30 seconds): Culimo reads a handwritten recipe for Dutch split pea soup and puts it in the app. Then the number of servings changes from 8 to 4, and the 45-minute timer runs.">
+        aria-label="Silent video (26 seconds): Culimo reads a handwritten recipe for Dutch split pea soup and puts it in the app. Then the number of servings changes from 8 to 4, and the 45-minute timer runs. Tap it to pause.">
         <source src="../video/culimo-en.mp4" type="video/mp4">
       </video>
     </div>
-    <ol class="chapters">
-      <li>From note to recipe</li>
-      <li>Kept in your library</li>
-      <li>Cook step by step</li>
-    </ol>
-    <button class="film-toggle" type="button" hidden data-play="Play the video" data-pause="Pause the video">Pause the video</button>
   </figure>
+  <ol class="chapters">
+    <li>From note to recipe</li>
+    <li>Kept in your library</li>
+    <li>Cook step by step</li>
+  </ol>
   <div class="hero-cta">
     <a class="button" href="#try">Try Culimo</a>
     <p class="note">Coming soon to the App Store and Google Play.</p>
@@ -146,9 +146,21 @@
 <section class="wrap" id="try" aria-labelledby="try-title">
   <div class="testers">
     <h2 id="try-title">Want to try it now?</h2>
-    <p>Culimo isn’t in the App Store or Google Play yet. Want it on your iPhone or Android phone now? Send an email saying which phone you have, and you’ll get a link to install it.</p>
-    <a class="button" href="mailto:hello@culimo.app?subject=Testing%20Culimo">Send an email</a>
-    <p class="addr"><a href="mailto:hello@culimo.app?subject=Testing%20Culimo">hello@culimo.app</a></p>
+    <p>Culimo isn’t in the App Store or Google Play yet, but you can already use the test version.</p>
+    <div class="ways">
+      <div>
+        <h3>iPhone</h3>
+        <p>Apple first asks you to install TestFlight, its free app for test versions. Then you install Culimo.</p>
+        <a class="button" href="https://testflight.apple.com/join/EJHreF3z">Culimo on your iPhone</a>
+      </div>
+      <div>
+        <h3>Android</h3>
+        <p>Two steps, with the Google account you also use in Google Play. After step 2 you can install Culimo.</p>
+        <a class="button" href="https://groups.google.com/g/culimo-testers">1. Join the test group</a>
+        <a class="button" href="https://play.google.com/apps/testing/nl.klosoter.recipes">2. Become a tester</a>
+      </div>
+    </div>
+    <p class="addr">Having trouble? Email <a href="mailto:hello@culimo.app?subject=Testing%20Culimo">hello@culimo.app</a>.</p>
   </div>
 </section>
 </main>
