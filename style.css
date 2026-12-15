@@ -137,7 +137,7 @@ section h2 { font-size: 1.75rem; margin: 0 0 .4rem; }
 .ways { display: grid; gap: 2rem; }
 .ways p { margin: 0 0 1rem; }
 .ways .button + .button { margin-top: .6rem; }
-.testers .addr { margin: 1.5rem 0 0; }
+.testers .addr { margin: 1rem 0 0; }
 .testers .addr a { display: inline-block; padding-block: .65rem; color: #fff; }
 
 /* Footer: each link a full-width 48 px row. */
@@ -189,6 +189,8 @@ footer p a { color: var(--muted); }
   .plans li { padding: 1.5rem; }
 
   .testers { padding: 3rem; }
+  .testers > p { max-width: 46rem; }
+  .testers > .button { width: auto; display: inline-flex; padding-inline: 2rem; }
   .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 2rem; }
 
   footer ul { display: flex; flex-wrap: wrap; column-gap: 2rem; border-bottom: 1px solid var(--line); }
