@@ -95,12 +95,11 @@ main:not(.home) > nav a:first-child { flex-basis: 100%; border: 0; background: u
 
 section { padding-block: 2rem; }
 section h2 { font-size: 1.75rem; margin: 0 0 .4rem; }
-.hint { margin: 0 0 1rem; color: var(--muted); }
 
-/* What the app does: one closed row per subject. Closed, a row is a thumbnail, a question and one line;
+/* What the app does: one closed row per subject. Closed, a row is a thumbnail, a name and one line;
    opened, the screenshot and a few sentences. The screenshot is lazy and inside a closed <details>, so it
    only loads when someone opens the row. */
-.topics { display: grid; gap: .75rem; }
+.topics { display: grid; gap: .75rem; margin-top: 1rem; }
 .topic { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
 .topic[open] { border-color: var(--sage); }
 .topic > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 1.5rem;
@@ -121,7 +120,7 @@ section h2 { font-size: 1.75rem; margin: 0 0 .4rem; }
 .topic[open] .chev { transform: rotate(180deg); }
 .more { padding: 0 1.25rem 1.5rem; }
 .more p { margin: 0 0 .75rem; }
-.shot { width: 12rem; margin: .5rem auto 1.25rem; }
+.shot { width: 16rem; max-width: 100%; margin: .5rem auto 1.25rem; }
 .shot .phone { border-width: 5px; border-radius: 1.4rem; aspect-ratio: 600 / 1304; }
 .aside { margin: 1.25rem 0 0; color: var(--muted); }
 
