@@ -5,23 +5,122 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hulp en contact · Culimo</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* The contact form. It is hidden, and the script below does nothing, until the main element says data-live="true". */
+[hidden] { display: none !important; }
+main[data-live="true"] > nav a:first-child { flex: 0 1 calc(100% - 8rem); }
+main:not(.home) > nav a.lang { border: 0; background: none; margin-left: auto; padding-inline: .25rem; color: var(--muted); font-weight: 600; }
+.cf { --fault: #96291C; --fault-soft: #F9E7E3; --edge: #788074; margin: 1.5rem 0 2rem; }
+.cf form { display: grid; gap: 1rem; }
+.cf .f { display: grid; gap: .3rem; align-content: start; min-width: 0; scroll-margin-block: 6rem 1rem; }
+.cf label { font-weight: 600; font-size: 1rem; line-height: 1.4; padding: 0; }
+.cf label i { font-style: normal; font-weight: 400; color: var(--muted); }
+.cf input:not([type=checkbox]), .cf textarea { width: 100%; min-height: var(--tap); padding: .6rem .8rem; border: 1px solid var(--edge); border-radius: .75rem;
+  background: var(--surface); color: var(--ink); font: inherit; line-height: 1.45; margin: 0; }
+.cf textarea { min-height: 8.5rem; resize: vertical; display: block; }
+/* The focus ring lies over the border, so a field keeps one outline; a faulty one keeps its colour. */
+.cf :is(input, textarea):focus-visible { outline: 3px solid var(--accent); outline-offset: -2px; border-radius: .75rem; }
+.cf [aria-invalid="true"]:focus-visible { outline-color: var(--fault); }
+.cf [aria-invalid="true"] { border-color: var(--fault) !important; box-shadow: inset 0 0 0 1px var(--fault); }
+.cf .err { margin: 0; color: var(--fault); font-size: 1rem; line-height: 1.4; }
+.cf .err:empty { display: none; }
+.cf .tick { display: flex; align-items: center; gap: .65rem; min-height: var(--tap); margin-block: -.35rem; cursor: pointer; font-size: 1.0625rem; font-weight: 600; }
+.cf .tick input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--accent-deep); flex: none; }
+.cf .tick input:focus-visible { outline-offset: 2px; border-radius: 4px; }
+/* The robot trap: out of sight and out of the tab order, but not display:none, which robots skip. */
+.cf .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* The announcer is always in the page; empty, it takes no room. */
+.cf .slot:empty { margin-top: -1rem; }
+.cf .fault { margin: 0; padding: .8rem 1rem; border-radius: .75rem; background: var(--fault-soft); line-height: 1.45; scroll-margin-block: 6rem 5rem; }
+.cf .fault b { color: var(--fault); }
+.cf .send { justify-self: start; display: inline-flex; align-items: center; gap: .6rem; min-height: var(--tap); padding: 0 1.5rem; border: 0; border-radius: 999px; background: var(--accent-deep);
+  color: #fff; font: 700 1.0625rem/1 var(--body); cursor: pointer; }
+.cf .send:hover { background: var(--accent); }
+.cf .send:focus-visible { border-radius: 999px; }
+.cf .busy .send { background: var(--accent); cursor: default; }
+.cf .busy :is(input, textarea) { color: var(--muted); }
+.cf .busy .send::before { content: ""; width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid #fff; border-right-color: transparent; animation: turn .8s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.cf .keep { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.cf .thanks { scroll-margin-block: 6rem 1rem; overflow-wrap: anywhere; }
+.cf .thanks h2 { margin: 0 0 .4rem; font-size: 1.35rem; outline: 0; }
+.cf .thanks p { margin: 0; }
+.cf .more-one { min-height: var(--tap); margin-top: .25rem; padding: 0; border: 0; background: none; color: var(--accent-deep); font: 600 1rem/1.4 var(--body); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 40rem) { .cf form { grid-template-columns: 1fr 1fr; } .cf form > :not(.half) { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .cf .busy .send::before { animation: none; } }
+</style>
 </head>
 <body>
-<main>
-<nav><a href="./">Culimo</a><a href="privacy.html">Privacy</a><a href="terms.html">Voorwaarden / Terms</a><a href="support.html">Hulp / Help</a><a href="delete-account.html">Account verwijderen</a></nav>
+<main data-live="false" data-endpoint="https://rqmydjfbojldwvqiwlrk.supabase.co/functions/v1/contact">
+<nav><a href="./">Culimo</a><a class="lang" href="#en" hidden>English</a><a href="privacy.html">Privacy</a><a href="terms.html">Voorwaarden / Terms</a><a href="support.html">Hulp / Help</a><a href="delete-account.html">Account verwijderen</a></nav>
+<div id="nl">
 <h1>Hulp en contact</h1>
 <p>Heb je een vraag over Culimo, werkt er iets niet of wil je iets melden? Mail naar <a href="mailto:hello@culimo.app">hello@culimo.app</a>. Je krijgt antwoord van Mark, meestal binnen een paar dagen.</p>
 <p>Het helpt als je erbij zet welke telefoon je hebt en wat je deed toen het misging.</p>
+<div class="cf" hidden>
+<form novalidate>
+<div class="f half" data-f="name"><label for="nl-name">Naam <i>(niet verplicht)</i></label><input id="nl-name" name="name" type="text" autocomplete="name" maxlength="100"><p class="err" id="nl-name-err" role="alert"></p></div>
+<div class="f half" data-f="mail"><label for="nl-mail">E-mailadres</label><input id="nl-mail" name="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="nl-keep"><p class="err" id="nl-mail-err" role="alert"></p></div>
+<label class="tick" for="nl-report"><input id="nl-report" name="report" type="checkbox"><span>Ik wil een recept melden</span></label>
+<div class="f" data-f="recipe" hidden><label for="nl-recipe">Naam van het recept</label><input id="nl-recipe" name="recipe" type="text" autocomplete="off" maxlength="200" aria-required="true"><p class="err" id="nl-recipe-err" role="alert"></p></div>
+<div class="f" data-f="msg"><label for="nl-msg"><span data-q="Bericht" data-r="Waarom mag het niet, en waar zag je het?">Bericht</span></label><textarea id="nl-msg" name="msg" rows="5" aria-required="true"></textarea><p class="err" id="nl-msg-err" role="alert"></p></div>
+<div class="hp" aria-hidden="true"><label for="nl-website">Laat dit veld leeg</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="slot" role="alert"></div>
+<button class="send" type="submit" data-send="Verstuur" data-busy="Versturen…" data-again="Opnieuw versturen">Verstuur</button>
+<p class="keep" id="nl-keep">Je adres wordt gebruikt om je te antwoorden en door de website niet langer bewaard dan nodig is om je bericht te bezorgen.</p>
+</form>
+<div class="thanks" hidden><h2 tabindex="-1">Dank je wel</h2><p data-q="Je bericht is verstuurd. Mark antwoordt op {a}, meestal binnen een paar dagen." data-r="Je melding over ‘{r}’ is verstuurd. Mark bekijkt je melding zelf en laat je op {a} weten wat hij besluit."></p><button type="button" class="more-one">Nog een bericht sturen</button></div>
+<div class="sr" role="status"></div>
+<div class="msgs" hidden>
+<p data-msg="e_name">Vul je naam in: bij een melding hoort een naam.</p>
+<p data-msg="e_mail0">Vul je e-mailadres in, dan kun je antwoord krijgen.</p>
+<p data-msg="e_mail1">Dit e-mailadres klopt niet. Schrijf het als naam@voorbeeld.nl.</p>
+<p data-msg="e_recipe">Vul in welk recept je wilt melden.</p>
+<p data-msg="e_msg">Schrijf eerst je bericht.</p>
+<p data-msg="e_long">Je bericht is te lang. Het mag niet meer dan 5000 tekens zijn.</p>
+<p data-msg="offline"><b>Geen verbinding.</b> Je bericht is niet verstuurd. Het staat er nog.</p>
+<p data-msg="many"><b>Er komen nu te veel berichten binnen.</b> Je bericht is niet verstuurd, maar staat er nog. Probeer het over een paar minuten opnieuw of mail naar <a href="mailto:hello@culimo.app">hello@culimo.app</a>.</p>
+<p data-msg="fail"><b>Versturen is niet gelukt.</b> Je bericht is niet verstuurd, maar staat er nog. Probeer het straks opnieuw of mail naar <a href="mailto:hello@culimo.app">hello@culimo.app</a>.</p>
+</div>
+</div>
 <ul>
 <li>Je account en gegevens laten verwijderen: zie <a href="delete-account.html">Account verwijderen</a>.</li>
 <li>Wat de app met je gegevens doet: zie <a href="privacy.html">Privacy</a>.</li>
 <li>Credits, abonnement en terugbetaling: zie de <a href="terms.html">Voorwaarden</a>.</li>
 </ul>
+</div>
 <hr>
-<div lang="en">
+<div id="en" lang="en">
 <h1>Help and contact</h1>
 <p>Do you have a question about Culimo, is something not working, or would you like to report something? Email <a href="mailto:hello@culimo.app">hello@culimo.app</a>. Mark will reply, usually within a few days.</p>
 <p>It helps to include which phone you have and what you were doing when the problem occurred.</p>
+<div class="cf" hidden>
+<form novalidate>
+<div class="f half" data-f="name"><label for="en-name">Name <i>(optional)</i></label><input id="en-name" name="name" type="text" autocomplete="name" maxlength="100"><p class="err" id="en-name-err" role="alert"></p></div>
+<div class="f half" data-f="mail"><label for="en-mail">Email address</label><input id="en-mail" name="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="en-keep"><p class="err" id="en-mail-err" role="alert"></p></div>
+<label class="tick" for="en-report"><input id="en-report" name="report" type="checkbox"><span>I want to report a recipe</span></label>
+<div class="f" data-f="recipe" hidden><label for="en-recipe">Name of the recipe</label><input id="en-recipe" name="recipe" type="text" autocomplete="off" maxlength="200" aria-required="true"><p class="err" id="en-recipe-err" role="alert"></p></div>
+<div class="f" data-f="msg"><label for="en-msg"><span data-q="Message" data-r="Why is it not allowed, and where did you see it?">Message</span></label><textarea id="en-msg" name="msg" rows="5" aria-required="true"></textarea><p class="err" id="en-msg-err" role="alert"></p></div>
+<div class="hp" aria-hidden="true"><label for="en-website">Leave this field empty</label><input id="en-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="slot" role="alert"></div>
+<button class="send" type="submit" data-send="Send" data-busy="Sending…" data-again="Send again">Send</button>
+<p class="keep" id="en-keep">Your address is used to reply to you, and the website keeps it no longer than needed to deliver your message.</p>
+</form>
+<div class="thanks" hidden><h2 tabindex="-1">Thank you</h2><p data-q="Your message has been sent. Mark will reply to {a}, usually within a few days." data-r="Your report about ‘{r}’ has been sent. Mark will look at it himself and let you know at {a} what he decides."></p><button type="button" class="more-one">Send another message</button></div>
+<div class="sr" role="status"></div>
+<div class="msgs" hidden>
+<p data-msg="e_name">Enter your name: a report needs a name.</p>
+<p data-msg="e_mail0">Enter your email address so you can get a reply.</p>
+<p data-msg="e_mail1">This email address is not right. Write it like name@example.com.</p>
+<p data-msg="e_recipe">Enter which recipe you want to report.</p>
+<p data-msg="e_msg">Write your message first.</p>
+<p data-msg="e_long">Your message is too long. It can be at most 5000 characters.</p>
+<p data-msg="offline"><b>No connection.</b> Your message was not sent. It is still here.</p>
+<p data-msg="many"><b>Too many messages are coming in right now.</b> Your message was not sent, but it is still here. Try again in a few minutes or email <a href="mailto:hello@culimo.app">hello@culimo.app</a>.</p>
+<p data-msg="fail"><b>Sending did not work.</b> Your message was not sent, but it is still here. Try again soon or email <a href="mailto:hello@culimo.app">hello@culimo.app</a>.</p>
+</div>
+</div>
 <ul>
 <li>To have your account and data deleted, see <a href="delete-account.html">Delete your account</a>.</li>
 <li>To read what the app does with your data, see <a href="privacy.html">Privacy</a>.</li>
@@ -29,5 +128,226 @@
 </ul>
 </div>
 </main>
+<script>
+// The contact form. Nothing here runs unless the main element says data-live="true": the published
+// page keeps both languages stacked and the forms hidden. The text avoids the less-than sign, which
+// the page tests read as the start of a tag.
+(() => {
+  const main = document.querySelector("main");
+  if (!main || main.dataset.live !== "true") return;
+  const endpoint = main.dataset.endpoint;
+  // A send that has not been answered after this many milliseconds is given up on and shown as "no
+  // connection", so a stalled mobile connection never leaves the form waiting for good. The walk
+  // test serves a copy with a shorter data-timeout; the published page has none and uses 20 seconds.
+  const LIMIT = Number(main.dataset.timeout) || 20000;
+  const root = document.documentElement;
+  const link = main.querySelector("nav a.lang");
+  const rule = main.querySelector("hr");
+  const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
+  const TITLE = { nl: "Hulp en contact · Culimo", en: "Help and contact · Culimo" };
+  const forms = {};
+
+  function wire(lang, part) {
+    const box = part.querySelector(".cf");
+    const form = box.querySelector("form");
+    const f = form.elements;
+    const slot = box.querySelector(".slot");
+    const status = box.querySelector(".sr");
+    const thanks = box.querySelector(".thanks");
+    const btn = box.querySelector(".send");
+    const msgLabel = box.querySelector('[data-f="msg"] label span');
+    const nameOpt = box.querySelector('[data-f="name"] i');
+    const text = (key) => box.querySelector('[data-msg="' + key + '"]');
+    let errs = {};
+    let fault = "";
+    let busy = false;
+
+    const val = (k) => f[k].value.trim();
+    const report = () => f.report.checked;
+    const wrong = (k) => {
+      if (k === "mail") {
+        if (!val("mail")) return "e_mail0";
+        return val("mail").length > 254 || !MAIL.test(val("mail")) ? "e_mail1" : "";
+      }
+      if (k === "msg") {
+        if (!val("msg")) return "e_msg";
+        return val("msg").length > 5000 ? "e_long" : "";
+      }
+      if (k === "recipe") return val("recipe") ? "" : "e_recipe";
+      return val("name") ? "" : "e_name";
+    };
+    const keys = () => ["name", "mail", "recipe", "msg"].filter((k) => report() || (k !== "name" && k !== "recipe"));
+    const check = () => {
+      errs = {};
+      for (const k of keys()) if (wrong(k)) errs[k] = wrong(k);
+      return Object.keys(errs).length === 0;
+    };
+
+    // Rewrites only what changed, so a screen reader hears a fault once.
+    function setFault(key) {
+      if (fault === key) return;
+      fault = key;
+      if (!key) { slot.replaceChildren(); return; }
+      const p = text(key).cloneNode(true);
+      p.removeAttribute("data-msg");
+      p.className = "fault";
+      slot.replaceChildren(p);
+    }
+
+    function draw() {
+      const rep = report();
+      box.querySelector('[data-f="recipe"]').hidden = !rep;
+      nameOpt.hidden = rep;
+      f.name.setAttribute("aria-required", String(rep));
+      msgLabel.textContent = rep ? msgLabel.dataset.r : msgLabel.dataset.q;
+      form.classList.toggle("busy", busy);
+      for (const e of form.querySelectorAll("input, textarea")) e.readOnly = busy;
+      const failed = fault === "offline" || fault === "many" || fault === "fail";
+      btn.textContent = busy ? btn.dataset.busy : failed ? btn.dataset.again : btn.dataset.send;
+      btn.setAttribute("aria-disabled", String(busy));
+      status.textContent = busy ? btn.dataset.busy : "";
+      for (const k of ["name", "mail", "recipe", "msg"]) {
+        const e = f[k];
+        const err = document.getElementById(e.id + "-err");
+        const m = errs[k];
+        err.textContent = m ? text(m).textContent : "";
+        if (m) e.setAttribute("aria-invalid", "true"); else e.removeAttribute("aria-invalid");
+        const ids = [m ? err.id : "", k === "mail" ? lang + "-keep" : ""].filter(Boolean).join(" ");
+        if (ids) e.setAttribute("aria-describedby", ids); else e.removeAttribute("aria-describedby");
+      }
+    }
+
+    function sent(address, recipe) {
+      const tpl = report() ? thanks.querySelector("p").dataset.r : thanks.querySelector("p").dataset.q;
+      const p = thanks.querySelector("p");
+      p.replaceChildren();
+      for (const piece of tpl.split(/(\{a\}|\{r\})/)) {
+        if (piece === "{a}") {
+          const b = document.createElement("b");
+          b.textContent = address;
+          p.append(b);
+        } else if (piece === "{r}") p.append(recipe);
+        else p.append(piece);
+      }
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.querySelector("h2").focus({ preventScroll: true });
+      thanks.scrollIntoView({ block: "nearest" });
+    }
+
+    async function send() {
+      if (busy) return;
+      if (!check()) {
+        setFault("");
+        draw();
+        const first = ["name", "mail", "recipe", "msg"].find((k) => errs[k]);
+        f[first].focus({ preventScroll: true });
+        f[first].closest(".f").scrollIntoView({ block: "nearest" });
+        return;
+      }
+      const body = {
+        lang,
+        name: val("name"),
+        email: val("mail"),
+        report: report(),
+        recipe: report() ? val("recipe") : "",
+        message: val("msg"),
+        website: f.website.value,
+      };
+      busy = true;
+      setFault("");
+      draw();
+      let res = null;
+      let answer = null;
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), LIMIT);
+      try {
+        res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: stop.signal });
+        answer = await res.json().catch(() => null);
+      } catch (e) {
+        res = null;
+      } finally {
+        clearTimeout(timer);
+      }
+      busy = false;
+      if (res && res.status === 200 && answer && answer.status === "sent") {
+        setFault("");
+        draw();
+        sent(body.email, body.recipe);
+        return;
+      }
+      const field = { name: "name", email: "mail", recipe: "recipe", message: "msg" }[answer && answer.field];
+      if (res && res.status === 400 && field) {
+        const why = { name: "e_name", mail: "e_mail1", recipe: "e_recipe", msg: wrong("msg") || "e_msg" }[field];
+        errs = { [field]: why };
+        setFault("");
+        draw();
+        f[field].focus({ preventScroll: true });
+        f[field].closest(".f").scrollIntoView({ block: "nearest" });
+        return;
+      }
+      errs = {};
+      setFault(!res ? "offline" : res.status === 429 ? "many" : "fail");
+      draw();
+      slot.scrollIntoView({ block: "nearest" });
+    }
+
+    form.addEventListener("submit", (e) => { e.preventDefault(); send(); });
+    // A fault that is put right goes away at once; a new one only shows on sending.
+    form.addEventListener("input", () => {
+      for (const k of Object.keys(errs)) {
+        if (keys().includes(k) && wrong(k)) errs[k] = wrong(k); else delete errs[k];
+      }
+      draw();
+    });
+    // While sending, the tick cannot change under the request.
+    form.addEventListener("click", (e) => { if (busy && e.target.matches("[type=checkbox]")) e.preventDefault(); });
+    form.addEventListener("keydown", (e) => { if (busy && e.target.matches("[type=checkbox]") && e.key === " ") e.preventDefault(); });
+    thanks.querySelector(".more-one").addEventListener("click", () => {
+      const who = [f.name.value, f.mail.value];
+      form.reset();
+      [f.name.value, f.mail.value] = who;
+      errs = {};
+      setFault("");
+      form.hidden = false;
+      thanks.hidden = true;
+      draw();
+      f.msg.focus({ preventScroll: true });
+      f.msg.closest(".f").scrollIntoView({ block: "nearest" });
+    });
+    draw();
+    return box;
+  }
+
+  function show(lang) {
+    const other = lang === "nl" ? "en" : "nl";
+    forms[lang].closest("div[id]").hidden = false;
+    forms[other].closest("div[id]").hidden = true;
+    forms[lang].hidden = false;
+    rule.hidden = true;
+    root.lang = lang;
+    document.title = TITLE[lang];
+    link.hidden = false;
+    link.lang = other;
+    link.href = "#" + other;
+    link.textContent = other === "nl" ? "Nederlands" : "English";
+  }
+  const pick = () => {
+    if (location.hash === "#en") return "en";
+    if (location.hash === "#nl") return "nl";
+    return (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "nl";
+  };
+
+  for (const lang of ["nl", "en"]) forms[lang] = wire(lang, document.getElementById(lang));
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const next = root.lang === "nl" ? "en" : "nl";
+    history.replaceState(null, "", "#" + next);
+    show(next);
+  });
+  window.addEventListener("hashchange", () => show(pick()));
+  show(pick());
+})();
+</script>
 </body>
 </html>
