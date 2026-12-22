@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "nl.klosoter.recipes",
+      "sha256_cert_fingerprints": [
+        "C7:0A:3B:DE:00:24:07:6D:DD:91:3B:B4:AD:87:F3:A4:32:95:CF:79:E9:EA:A3:FF:F5:63:9C:F8:59:E8:69:5F",
+        "6C:C7:EE:AA:1A:77:72:94:F0:05:E2:6C:7E:89:D8:9B:75:6F:D6:C9:67:B5:D6:64:61:90:B0:1F:E8:57:AA:5D",
+        "68:B4:C0:02:62:69:40:8D:6E:B0:D5:48:6E:F6:5E:3B:18:21:8C:CA:0F:21:0D:42:59:06:8A:45:78:83:2F:61"
+      ]
+    }
+  }
+]

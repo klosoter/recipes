@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BVR785JTKC.nl.klosoter.recipes"],
+        "components": [{ "/": "/i/*" }]
+      }
+    ]
+  }
+}

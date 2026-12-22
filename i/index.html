@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Je bent uitgenodigd · Culimo</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+[hidden] { display: none !important; }
+.invite .code { display: inline-block; margin: .25rem 0 1rem; padding: .6rem 1rem; border-radius: .75rem; background: var(--surface); font: 700 1.6rem/1.2 monospace; letter-spacing: .12em; }
+.invite .buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 2rem; }
+.invite .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 1.5rem; border: 0; border-radius: 999px; background: var(--accent-deep);
+  color: #fff; font: 700 1.0625rem/1 var(--body); text-decoration: none; cursor: pointer; }
+.invite .btn:hover { background: var(--accent); }
+.invite .btn.plain { background: none; border: 2px solid var(--accent-deep); color: var(--accent-deep); }
+</style>
+</head>
+<body>
+<main class="invite">
+<nav><a href="/">Culimo</a></nav>
+<div id="nl" lang="nl">
+<h1>Je bent uitgenodigd</h1>
+<p>Iemand nodigt je uit voor Culimo, de app om recepten te scannen, te bewaren en te delen.</p>
+<p class="ios-only" data-ios hidden>Installeer Culimo en vul deze code in bij het aanmaken van je account, of onder Instellingen &gt; Code invoeren:</p>
+<p class="ios-only" data-ios hidden><span class="code" data-code></span> <button type="button" class="btn plain" data-copy data-done="Gekopieerd">Kopieer code</button></p>
+<p data-other>Installeer Culimo via Google Play. <span data-with-code hidden>Na het installeren en openen staat de uitnodiging er al.</span><span data-no-code hidden>Deze link heeft geen geldige code. Vraag om een nieuwe.</span></p>
+<div class="buttons">
+<a class="btn" data-ios hidden data-store="ios" href="https://apps.apple.com/app/id6839535786">Download in de App Store</a>
+<a class="btn" data-other data-store="play" href="https://play.google.com/store/apps/details?id=nl.klosoter.recipes">Download op Google Play</a>
+</div>
+</div>
+<hr>
+<div id="en" lang="en">
+<h1>You're invited</h1>
+<p>Someone invited you to Culimo, the app to scan, keep and share recipes.</p>
+<p class="ios-only" data-ios hidden>Install Culimo and enter this code when you create your account, or under Settings &gt; Enter code:</p>
+<p class="ios-only" data-ios hidden><span class="code" data-code></span> <button type="button" class="btn plain" data-copy data-done="Copied">Copy code</button></p>
+<p data-other>Install Culimo from Google Play. <span data-with-code hidden>Once it is installed and opened, the invitation is already there.</span><span data-no-code hidden>This link has no valid code. Ask for a new one.</span></p>
+<div class="buttons">
+<a class="btn" data-ios hidden data-store="ios" href="https://apps.apple.com/app/id6839535786">Download on the App Store</a>
+<a class="btn" data-other data-store="play" href="https://play.google.com/store/apps/details?id=nl.klosoter.recipes">Get it on Google Play</a>
+</div>
+</div>
+</main>
+<script>
+// The address is culimo.app/i/?K7P4M2QX: the query is the bare 8-character code. The page is static;
+// nothing is sent anywhere. Without a valid code the buttons stay plain store links. The text avoids
+// the less-than sign, which the page tests read as the start of a tag.
+(() => {
+  // Same rule as the app (src/cookbooks/inviteCode.ts): only the part before any "&" is read (Facebook and
+  // Instagram append fbclid), spaces and dashes drop out, and the result must be 8 characters of the app's
+  // alphabet with at least one digit.
+  const raw = location.search.slice(1).split("&")[0].replace(/[\s-]+/g, "").toUpperCase();
+  const code = /^(?=.*[2-9])[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(raw) ? raw : "";
+  const ua = navigator.userAgent || "";
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const nl = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "nl";
+  const other = nl === "nl" ? "en" : "nl";
+  document.getElementById(other).hidden = true;
+  document.querySelector("hr").hidden = true;
+  document.documentElement.lang = nl;
+  document.title = nl === "nl" ? "Je bent uitgenodigd · Culimo" : "You're invited · Culimo";
+  for (const el of document.querySelectorAll("[data-ios]")) el.hidden = !ios;
+  for (const el of document.querySelectorAll("[data-other]")) el.hidden = ios;
+  // Only a valid code reaches the app through the Play link, so only then is the invitation promised.
+  for (const el of document.querySelectorAll("[data-with-code]")) el.hidden = !code;
+  for (const el of document.querySelectorAll("[data-no-code]")) el.hidden = !!code;
+  // The code is shown, and copyable, on iPhone only: Android carries it through the Play link.
+  const shown = code.slice(0, 4) + "-" + code.slice(4);
+  for (const el of document.querySelectorAll("[data-code]")) el.textContent = shown;
+  if (!code) for (const el of document.querySelectorAll("p.ios-only")) el.hidden = true;
+  for (const a of document.querySelectorAll('a[data-store="play"]')) {
+    if (code) a.href += "&referrer=" + encodeURIComponent(code);
+  }
+  for (const b of document.querySelectorAll("[data-copy]")) {
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        const was = b.textContent;
+        b.textContent = b.dataset.done;
+        setTimeout(() => { b.textContent = was; }, 2000);
+      } catch (e) {
+        // Copying is refused or missing: the code stays on the page to type.
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
