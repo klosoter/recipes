@@ -185,7 +185,7 @@ footer p a { color: var(--muted); }
   .more:has(.shot) { padding-left: 22.5rem; }
   .more .shot { position: absolute; left: 3rem; top: 50%; transform: translateY(-50%); width: 17rem; margin: 0; }
 
-  .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
   .plans li { padding: 1.5rem; }
 
   .testers { padding: 3rem; }
@@ -203,6 +203,6 @@ footer p a { color: var(--muted); }
   .more { left: 22.5rem; padding: 2rem; font-size: 1.125rem; }
   .more:has(.shot) { padding-left: 18rem; }
   .more .shot { left: 2rem; width: 14rem; }
-  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .chev, .chapters li { transition: none; } }
